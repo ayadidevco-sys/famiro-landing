@@ -1,0 +1,275 @@
+<body> bg-background text-on-surface font-body antialiased
+  <div> min-h-[1024px] flex flex-col
+    <header> sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-outline
+      <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md
+        <a> inline-flex items-center min-h-11 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary
+          <div> w-32 h-10 overflow-hidden rounded-sm flex items-center justify-center
+            <img>               w-full h-full object-cover scale-125
+        <nav> hidden md:flex items-center gap-gutter-sm
+          <a> inline-flex items-center min-h-11 px-gutter-md rounded-full font-label text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-subtle transition-colors duration-2
+          <a> inline-flex items-center min-h-11 px-gutter-md rounded-full font-label text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-subtle transition-colors duration-2
+          <a> inline-flex items-center min-h-11 px-gutter-md rounded-full font-label text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-subtle transition-colors duration-2
+          <a> inline-flex items-center min-h-11 px-gutter-md rounded-full font-label text-label-lg text-on-surface-variant hover:text-primary hover:bg-surface-subtle transition-colors duration-2
+        <div> flex items-center gap-gutter-sm
+          <div> relative
+            <button#lang-toggle> inline-flex items-center gap-1.5 min-h-11 px-gutter-md rounded-full bg-surface border border-outline font-label text-label-sm text-on-surface hover:bg-surface-subtle transition-col
+              <i> ph ph-globe text-body-lg text-primary
+              <span#lang-current> 
+              <i> ph ph-caret-down text-label-sm text-on-surface-variant
+            <div#lang-menu> hidden absolute right-0 mt-2 w-28 bg-surface rounded-md border border-outline famiro-shadow py-1 z-50
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-on-surface hover:bg-surface-subtle
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-primary bg-primary-container
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-on-surface hover:bg-surface-subtle
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-on-surface hover:bg-surface-subtle
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-on-surface hover:bg-surface-subtle
+              <button> lang-option w-full text-left px-gutter-md py-2 font-label text-label-sm text-on-surface hover:bg-surface-subtle
+          <a> inline-flex items-center justify-center min-h-11 px-gutter-md sm:px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-sm sm:text-label-lg hover:bg-primary-dee
+    <main#top> flex-1
+      <section> py-gutter-xl lg:py-section
+        <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center
+          <div> lg:col-span-6 flex flex-col items-start gap-gutter-lg
+            <div> inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-primary-container text-on-primary-container
+              <i> ph-duotone ph-shield-check text-headline-md text-primary
+              <span> font-label text-label-sm
+            <h1> font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance
+            <p> font-body text-body-lg text-on-surface-variant max-w-prose text-pretty
+            <div> flex flex-wrap items-center gap-gutter-sm w-full sm:w-auto
+              <a> inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-deep transition-colors duration-200 
+              <a> inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle transit
+            <div> flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-xs
+              <div> inline-flex items-center gap-gutter-xs text-on-surface-variant
+                <i> ph-duotone ph-users-three text-headline-md text-primary
+                <span> font-label text-label-sm
+              <div> inline-flex items-center gap-gutter-xs text-on-surface-variant
+                <i> ph-duotone ph-eye-slash text-headline-md text-primary
+                <span> font-label text-label-sm
+              <div> inline-flex items-center gap-gutter-xs text-on-surface-variant
+                <i> ph-duotone ph-heart text-headline-md text-secondary
+                <span> font-label text-label-sm
+          <div> lg:col-span-6 flex justify-center
+            <div> relative w-full max-w-md p-gutter-md sm:p-gutter-lg rounded-xl famiro-hero-glow
+              <div> bg-on-surface rounded-xl p-2 famiro-shadow
+                <div> bg-background rounded-lg overflow-hidden
+                  <div> px-gutter-md pt-2 pb-1 flex items-center justify-between text-on-surface-variant
+                    <span> font-label text-label-sm tabular-nums
+                    <div> flex items-center gap-1.5
+                      <i> ph ph-wifi-high text-body-md
+                      <i> ph ph-battery-full text-body-md
+                  <div> px-gutter-md py-gutter-sm flex items-center justify-between border-b border-outline bg-background
+                    <div> flex items-center gap-gutter-sm
+                      <div> w-8 h-8 rounded-sm overflow-hidden shadow-sm
+                        <img>                           w-full h-full object-cover scale-150
+                      <span> font-headline text-headline-md text-on-surface
+                    <span> px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm
+                  <div> p-gutter-md space-y-gutter-md
+                    <article> bg-surface rounded-lg border border-outline p-gutter-md famiro-shadow space-y-gutter-md
+                      <div> flex items-start justify-between gap-gutter-sm
+                        <div> 
+                          <h2> font-headline text-headline-md text-on-surface
+                          <p> font-body text-body-md text-on-surface-variant tabular-nums
+                        <span> inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm
+                          <i> ph-duotone ph-clock-countdown text-body-md
+                      <div> space-y-gutter-xs pl-1
+                        <div> flex items-center gap-gutter-sm
+                          <span> w-2.5 h-2.5 rounded-full bg-primary shrink-0
+                          <span> font-body text-body-md text-on-surface
+                        <div> ml-1 h-4 border-l-2 border-dotted border-outline
+                        <div> flex items-center gap-gutter-sm
+                          <span> w-2.5 h-2.5 rounded-full bg-soft-clay shrink-0
+                          <span> font-body text-body-md text-on-surface
+                      <div> inline-flex items-center gap-1.5 px-gutter-sm py-1.5 rounded-md bg-surface-subtle text-on-surface-variant
+                        <i> ph ph-backpack text-body-md text-primary
+                        <span> font-label text-label-sm
+                      <div> flex items-center gap-gutter-sm pt-1
+                        <button> flex-1 min-h-11 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep transition-colors duration-200
+                        <button> flex-1 min-h-11 rounded-full bg-surface text-on-surface border border-outline font-label text-label-sm hover:bg-surface-subtle transition-colors duration-200
+              <div> mt-gutter-md sm:mt-0 sm:absolute sm:-bottom-3 sm:-left-4 inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-success-container text-on-success-container bord
+                <i> ph-duotone ph-check-circle text-headline-md text-success
+                <span> font-label text-label-sm tabular-nums
+      <section> py-gutter-xl lg:py-section
+        <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg
+          <div> grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch
+            <article> bg-surface rounded-lg border border-outline p-gutter-lg famiro-shadow flex flex-col gap-gutter-md h-full
+              <div> w-12 h-12 rounded-md bg-secondary-container flex items-center justify-center
+                <i> ph-duotone ph-chat-circle-slash text-headline-lg text-secondary
+              <h2> font-headline text-headline-md text-on-surface text-balance
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+            <article> bg-surface rounded-lg border border-outline p-gutter-lg famiro-shadow flex flex-col gap-gutter-md h-full
+              <div> w-12 h-12 rounded-md bg-primary-container flex items-center justify-center
+                <i> ph-duotone ph-user-check text-headline-lg text-primary
+              <h2> font-headline text-headline-md text-on-surface text-balance
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+            <article> bg-surface rounded-lg border border-outline p-gutter-lg famiro-shadow flex flex-col gap-gutter-md h-full
+              <div> w-12 h-12 rounded-md bg-success-container flex items-center justify-center
+                <i> ph-duotone ph-heart text-headline-lg text-success
+              <h2> font-headline text-headline-md text-on-surface text-balance
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+      <section#how-it-works> py-gutter-xl lg:py-section
+        <div> max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg space-y-gutter-xl
+          <div> max-w-prose space-y-gutter-sm
+            <h2> font-headline text-headline-lg text-on-surface
+            <p> font-body text-body-lg text-on-surface-variant
+          <div> relative grid grid-cols-1 md:grid-cols-4 gap-gutter-md
+            <div> bg-surface rounded-lg border border-outline p-gutter-md famiro-shadow flex flex-col gap-gutter-md
+              <div> flex items-center justify-between
+                <div> w-11 h-11 rounded-md bg-primary-container flex items-center justify-center
+                  <i> ph-duotone ph-users-three text-headline-lg text-primary
+                <span> font-label text-label-sm text-on-surface-variant tabular-nums
+              <h3> font-title text-label-lg text-on-surface
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+            <div> bg-surface rounded-lg border border-outline p-gutter-md famiro-shadow flex flex-col gap-gutter-md
+              <div> flex items-center justify-between
+                <div> w-11 h-11 rounded-md bg-secondary-container flex items-center justify-center
+                  <i> ph-duotone ph-map-pin-line text-headline-lg text-secondary
+                <span> font-label text-label-sm text-on-surface-variant tabular-nums
+              <h3> font-title text-label-lg text-on-surface
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+            <div> bg-surface rounded-lg border border-outline p-gutter-md famiro-shadow flex flex-col gap-gutter-md
+              <div> flex items-center justify-between
+                <div> w-11 h-11 rounded-md bg-primary-container flex items-center justify-center
+                  <i> ph-duotone ph-car-profile text-headline-lg text-primary
+                <span> font-label text-label-sm text-on-surface-variant tabular-nums
+              <h3> font-title text-label-lg text-on-surface
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+            <div> bg-surface rounded-lg border border-outline p-gutter-md famiro-shadow flex flex-col gap-gutter-md
+              <div> flex items-center justify-between
+                <div> w-11 h-11 rounded-md bg-success-container flex items-center justify-center
+                  <i> ph-duotone ph-bell-ringing text-headline-lg text-success
+                <span> font-label text-label-sm text-on-surface-variant tabular-nums
+              <h3> font-title text-label-lg text-on-surface
+              <p> font-body text-body-md text-on-surface-variant text-pretty
+      <section#features> py-gutter-xl lg:py-section
+        <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg space-y-gutter-xl
+          <div> max-w-prose space-y-gutter-sm
+            <h2> font-headline text-headline-lg text-on-surface
+            <p> font-body text-body-lg text-on-surface-variant
+          <div> grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg
+            <article> lg:col-span-7 bg-surface rounded-xl border border-outline p-gutter-lg famiro-shadow flex flex-col justify-between gap-gutter-lg
+              <div> space-y-gutter-xs
+                <h3> font-headline text-headline-md text-on-surface
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+              <div> bg-background rounded-lg border border-outline p-gutter-md flex flex-wrap items-center gap-gutter-sm
+                <span> inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm
+                  <i> ph-duotone ph-user text-body-md
+                <span> inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm
+                  <i> ph-duotone ph-car-profile text-body-md
+                <span> inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm
+                  <i> ph-duotone ph-user text-body-md
+                <span> inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-subtle text-on-surface font-label text-label-sm border border-outline
+                  <i> ph-duotone ph-user text-body-md
+            <article> lg:col-span-5 bg-surface rounded-xl border border-outline p-gutter-lg famiro-shadow flex flex-col justify-between gap-gutter-lg
+              <div> space-y-gutter-xs
+                <h3> font-headline text-headline-md text-on-surface
+                <p> font-body text-body-md text-on-surface-variant
+              <div> flex flex-wrap items-center gap-gutter-sm
+                <span> px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums
+                <span> px-3.5 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums
+                <span> px-3.5 py-2 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums
+                <span> px-3.5 py-2 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums
+            <article> lg:col-span-5 bg-surface rounded-xl border border-outline p-gutter-lg famiro-shadow flex flex-col justify-between gap-gutter-lg
+              <div> space-y-gutter-xs
+                <h3> font-headline text-headline-md text-on-surface
+                <p> font-body text-body-md text-on-surface-variant
+              <div> bg-background rounded-lg border border-outline p-gutter-md space-y-gutter-sm
+                <div> flex items-center gap-2 px-3 py-2 rounded-md bg-error-container text-on-error-container font-label text-label-sm
+                  <i> ph-duotone ph-info text-body-md
+                <button> w-full min-h-11 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-deep transition-colors duration-200
+            <article> lg:col-span-7 bg-surface rounded-xl border border-outline p-gutter-lg famiro-shadow flex flex-col justify-between gap-gutter-lg
+              <div> space-y-gutter-xs
+                <h3> font-headline text-headline-md text-on-surface
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+              <div> bg-success-container rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md border border-outline
+                <div> flex items-center gap-gutter-sm
+                  <i> ph-duotone ph-check-circle text-headline-lg text-success
+                  <div> 
+                    <p> font-label text-label-sm text-on-success-container
+                    <p> font-body text-body-md text-on-surface
+                <span> w-3 h-3 rounded-full bg-soft-clay
+      <section#privacy> py-gutter-xl lg:py-section
+        <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg
+          <div> bg-surface-subtle rounded-xl border border-outline p-gutter-lg lg:p-gutter-xl space-y-gutter-lg
+            <div> max-w-prose space-y-gutter-xs
+              <h2> font-headline text-headline-lg text-on-surface
+              <p> font-body text-body-lg text-on-surface-variant
+            <div> grid grid-cols-1 md:grid-cols-3 gap-gutter-lg
+              <div> flex items-start gap-gutter-md
+                <div> w-11 h-11 rounded-md bg-surface border border-outline flex items-center justify-center shrink-0
+                  <i> ph-duotone ph-shield-check text-headline-md text-primary
+                <div> 
+                  <h3> font-title text-title-md text-on-surface
+                  <p> font-body text-body-md text-on-surface-variant mt-1
+              <div> flex items-start gap-gutter-md
+                <div> w-11 h-11 rounded-md bg-surface border border-outline flex items-center justify-center shrink-0
+                  <i> ph-duotone ph-lock-simple text-headline-md text-primary
+                <div> 
+                  <h3> font-title text-title-md text-on-surface
+                  <p> font-body text-body-md text-on-surface-variant mt-1
+              <div> flex items-start gap-gutter-md
+                <div> w-11 h-11 rounded-md bg-surface border border-outline flex items-center justify-center shrink-0
+                  <i> ph-duotone ph-eye-slash text-headline-md text-success
+                <div> 
+                  <h3> font-title text-title-md text-on-surface
+                  <p> font-body text-body-md text-on-surface-variant mt-1
+                    <a> text-primary underline underline-offset-4 hover:text-primary-deep
+                    <a> text-primary underline underline-offset-4 hover:text-primary-deep
+      <section#faq> py-gutter-xl lg:py-section
+        <div> max-w-3xl mx-auto px-gutter-md lg:px-gutter-lg space-y-gutter-lg
+          <h2> font-headline text-headline-lg text-on-surface text-center
+          <div> bg-surface rounded-xl border border-outline divide-y divide-outline famiro-shadow
+            <div> faq-item
+              <button> faq-trigger w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-
+                <span> font-title text-title-md text-on-surface
+                <i> ph ph-minus text-headline-md text-primary faq-icon shrink-0
+              <div> faq-panel px-gutter-lg pb-gutter-md
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+            <div> faq-item
+              <button> faq-trigger w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-
+                <span> font-title text-title-md text-on-surface
+                <i> ph ph-plus text-headline-md text-primary faq-icon shrink-0
+              <div> faq-panel hidden px-gutter-lg pb-gutter-md
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+            <div> faq-item
+              <button> faq-trigger w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-
+                <span> font-title text-title-md text-on-surface
+                <i> ph ph-plus text-headline-md text-primary faq-icon shrink-0
+              <div> faq-panel hidden px-gutter-lg pb-gutter-md
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+            <div> faq-item
+              <button> faq-trigger w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-
+                <span> font-title text-title-md text-on-surface
+                <i> ph ph-plus text-headline-md text-primary faq-icon shrink-0
+              <div> faq-panel hidden px-gutter-lg pb-gutter-md
+                <p> font-body text-body-md text-on-surface-variant max-w-prose
+      <section#early-access> py-gutter-xl lg:py-section
+        <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg
+          <div> famiro-banner-gradient rounded-xl p-gutter-lg lg:p-gutter-xl famiro-shadow flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg
+            <div> flex items-start sm:items-center gap-gutter-md
+              <div> w-16 h-16 rounded-lg overflow-hidden shrink-0 shadow-md
+                <img>                   w-full h-full object-cover scale-150
+              <div> space-y-1
+                <h2> font-headline text-headline-lg text-on-primary
+                <p> font-body text-body-lg text-primary-container
+            <form#early-access-form> w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm
+              <label> sr-only
+              <input>               min-h-12 px-gutter-md rounded-full bg-background text-on-surface placeholder:text-on-surface-variant border border-outline font-body text-body-lg focu
+              <button> min-h-12 px-gutter-lg rounded-full bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-200 focus-visible:outline focus-visible:outl
+          <p#early-access-msg> hidden mt-gutter-sm text-center font-label text-label-sm text-success
+    <footer> bg-background border-t border-outline py-gutter-xl
+      <div> max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg
+        <div> space-y-gutter-xs
+          <div> w-32 h-10 overflow-hidden rounded-sm flex items-center justify-center
+            <img>               w-full h-full object-cover scale-125
+          <p> font-body text-body-md text-on-surface-variant
+        <div> flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm
+          <a> inline-flex items-center min-h-11 font-label text-label-sm text-on-surface-variant hover:text-primary
+          <a> inline-flex items-center min-h-11 font-label text-label-sm text-on-surface-variant hover:text-primary
+          <a> inline-flex items-center min-h-11 font-label text-label-sm text-on-surface-variant hover:text-primary
+          <a> inline-flex items-center min-h-11 font-label text-label-sm text-on-surface-variant hover:text-primary
+          <div> flex items-center gap-1 bg-surface-subtle px-2 py-1 rounded-full border border-outline
+            <span> px-2 py-0.5 rounded-full bg-surface text-primary font-label text-label-sm
+            <span> px-2 py-0.5 font-label text-label-sm text-on-surface-variant
+            <span> px-2 py-0.5 font-label text-label-sm text-on-surface-variant
+            <span> px-2 py-0.5 font-label text-label-sm text-on-surface-variant
+            <span> px-2 py-0.5 font-label text-label-sm text-on-surface-variant
+            <span> px-2 py-0.5 font-label text-label-sm text-on-surface-variant
+          <span> font-body text-body-md text-on-surface-variant

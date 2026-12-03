@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Self-hosted typefaces
+   Plus Jakarta Sans (display) and Inter (body), both licensed under the SIL Open
+   Font License 1.1. Only the Latin subset ships: the six launch languages use
+   Latin-1 characters, so the page never waits on fonts.googleapis.com or
+   fonts.gstatic.com. Sources and licenses live in public/fonts. The filenames
+   carry the first 8 hex digits of each file's SHA-256, so a new cut gets a new
+   URL and the immutable cache never serves a stale face.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-600-700.153fc85b.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-400-600.3100e775.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------------------------------------------------------------------------
+   Famiro design tokens
+   48 semantic values: 24 Light (:root) + 24 Warm Dusk Charcoal (.dark).
+   Never use pure #000000. Components consume these through Tailwind classes.
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --color-background: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f3efea;
+  --color-outline: #e8e3dc;
+  --color-on-surface: #232a34;
+  --color-on-surface-variant: #5b6573;
+  --color-primary: #355070;
+  --color-on-primary: #ffffff;
+  --color-primary-deep: #283e58;
+  --color-primary-container: #e6eef6;
+  --color-on-primary-container: #283e58;
+  --color-secondary: #b6573d;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fcece5;
+  --color-on-secondary-container: #7a3826;
+  --color-soft-clay: #df8366;
+  --color-success: #2b6b57;
+  --color-success-container: #e4f2ec;
+  --color-warning: #8f5a14;
+  --color-warning-container: #fcf1dc;
+  --color-error: #9e3e48;
+  --color-error-container: #f9eaec;
+  --color-cancelled: #5b6573;
+  --color-cancelled-container: #efece7;
+
+  --focus-ring: #355070;
+  --selection-background: #e6eef6;
+  --selection-foreground: #283e58;
+  --shadow-card: 0 4px 16px rgb(35 42 52 / 0.05);
+  --shadow-ambient: 0 12px 32px rgb(35 42 52 / 0.08);
+  --shadow-float: 0 8px 24px rgb(35 42 52 / 0.1);
+  --motion-state: 120ms;
+  --motion-enter: 260ms;
+  --motion-exit: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-background: #161b22;
+  --color-surface: #1e2530;
+  --color-surface-subtle: #27303e;
+  --color-outline: #343f50;
+  --color-on-surface: #f2efea;
+  --color-on-surface-variant: #aab3c0;
+  --color-primary: #8fb3d9;
+  --color-on-primary: #13263b;
+  --color-primary-deep: #6f94b8;
+  --color-primary-container: #253a54;
+  --color-on-primary-container: #dceaf8;
+  --color-secondary: #e38d73;
+  --color-on-secondary: #3c160c;
+  --color-secondary-container: #3a1a10;
+  --color-on-secondary-container: #f7d7cb;
+  --color-soft-clay: #e99a81;
+  --color-success: #7cc9ae;
+  --color-success-container: #1b3b31;
+  --color-warning: #e8b86b;
+  --color-warning-container: #3d2e14;
+  --color-error: #e58b93;
+  --color-error-container: #421f24;
+  --color-cancelled: #aab3c0;
+  --color-cancelled-container: #2e3542;
+
+  --focus-ring: #8fb3d9;
+  --selection-background: #253a54;
+  --selection-foreground: #dceaf8;
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 0.32);
+  --shadow-ambient: 0 12px 32px rgb(0 0 0 / 0.4);
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.36);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-outline);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-body-lg text-on-surface antialiased;
+    min-height: 100dvh;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  ::selection {
+    background-color: var(--selection-background);
+    color: var(--selection-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion removes movement, not feedback. Entrance animations run to
+   their end state instantly instead of sliding content in, smooth scrolling
+   stops, and transform transitions opt out on the element that owns them
+   (`motion-reduce:transition-none`). Colour and opacity transitions keep their
+   120ms pacing so hover, focus, and submit states still read as changes. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

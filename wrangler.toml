@@ -1,0 +1,18 @@
+# Cloudflare Pages configuration for the Famiro marketing and compliance site.
+# Deploy with: npx wrangler pages deploy dist --project-name famiro-landing
+name = "famiro-landing"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# D1 binding used by POST /api/waitlist and POST /api/delete-account.
+# Replace database_id with the production D1 database id returned by
+# `npx wrangler d1 create famiro-web-db` before deploying.
+[[d1_databases]]
+binding = "DB"
+database_name = "famiro-web-db"
+database_id = "500cdf30-1d15-418d-94e8-452acdfebf52"
+migrations_dir = "migrations"
+
+# Optional notification target for compliance alerts. Set it as an encrypted
+# secret instead of committing a value here:
+#   npx wrangler pages secret put NOTIFICATION_WEBHOOK_URL --project-name famiro-landing

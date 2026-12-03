@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Famiro viewport harness</title>
+    <style>
+      body { margin: 0; font: 13px/1.4 system-ui, sans-serif; }
+      iframe { border: 0; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="mount"></div>
+    <script>
+      const params = new URLSearchParams(location.search)
+      const route = params.get('route') || '/privacy'
+      const widths = [375, 768, 1024, 1440]
+      const mount = document.getElementById('mount')
+      window.__harness = { done: false, route, results: [] }
+
+      function measure(frame) {
+        const doc = frame.contentDocument
+        const win = frame.contentWindow
+        const root = doc.documentElement
+        const body = doc.body
+
+        const interactive = [...doc.querySelectorAll('a[href], button, input, select, textarea')]
+          .filter((el) => {
+            const rect = el.getBoundingClientRect()
+            if (rect.width === 0 || rect.height === 0) return false
+            const style = win.getComputedStyle(el)
+            if (style.display === 'none' || style.visibility === 'hidden') return false
+            if (el.closest('[hidden]')) return false
+            if (el.classList.contains('sr-only') || (el.closest('.sr-only') && doc.activeElement !== el)) return false
+            if (el.tabIndex < 0 && el.type !== 'checkbox') return false
+            return true
+          })
+
+        const smallTargets = interactive
+          .map((el) => {
+            const rect = el.getBoundingClientRect()
+            return {
+              tag: el.tagName.toLowerCase(),
+              text: (el.textContent || el.getAttribute('aria-label') || el.name || '').trim().slice(0, 30),
+              w: Math.round(rect.width),
+              h: Math.round(rect.height),
+            }
+          })
+          .filter((item) => item.w < 44 || item.h < 44)
+
+        const table = doc.querySelector('table')
+        const scroller = table ? table.parentElement : null
+
+        return {
+          width: frame.dataset.width,
+          scrollWidth: root.scrollWidth,
+          clientWidth: root.clientWidth,
+          overflow: root.scrollWidth > root.clientWidth,
+          lang: doc.documentElement.lang,
+          title: doc.title,
+          h1: doc.querySelector('h1') ? win.getComputedStyle(doc.querySelector('h1')).fontSize : null,
+          h1Text: doc.querySelector('h1')?.textContent.trim() ?? null,
+          rows: doc.querySelectorAll('tbody tr').length,
+          codes: [...doc.querySelectorAll('tbody th span:last-child')].map((el) => el.textContent.trim()),
+          legalSections: doc.querySelectorAll('[id^=legal-section-]').length,
+          neverCollectCards: doc.querySelectorAll('section[aria-labelledby=\"never-collect-heading\"] ul > li').length,
+          tableScroll: scroller
+            ? { clientWidth: scroller.clientWidth, scrollWidth: scroller.scrollWidth, overflowX: win.getComputedStyle(scroller).overflowX, tabIndex: scroller.getAttribute('tabindex'), role: scroller.getAttribute('role') }
+            : null,
+          mailto: doc.querySelector('a[href^=\"mailto:\"]')?.getAttribute('href') ?? null,
+          deleteCallout: doc.querySelector('a[href=\"/delete-account\"]')?.textContent.trim() ?? null,
+          activeNav: [...doc.querySelectorAll('[aria-current=\"page\"]')].map((el) => ({ tag: el.tagName.toLowerCase(), text: el.textContent.trim().slice(0, 30), href: el.getAttribute('href') })),
+          under44: smallTargets,
+          images: [...doc.querySelectorAll('img')].map((img) => ({ src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0 })),
+          bodyText: body.innerText.length,
+        }
+      }
+
+      let index = 0
+      function next() {
+        if (index >= widths.length) {
+          window.__harness.done = true
+          const marker = document.createElement('p')
+          marker.id = 'harness-done'
+          marker.textContent = 'HARNESS DONE'
+          document.body.appendChild(marker)
+          return
+        }
+        const width = widths[index]
+        const frame = document.createElement('iframe')
+        frame.dataset.width = String(width)
+        frame.style.width = width + 'px'
+        frame.style.height = '1000px'
+        frame.src = route
+        frame.addEventListener('load', () => {
+          const started = Date.now()
+          const ready = () => {
+            const doc = frame.contentDocument
+            const headingReady = doc && doc.querySelector('h1') !== null
+            const imgs = doc ? [...doc.querySelectorAll('img')] : []
+            const imagesReady = imgs.length > 0 && imgs.every((img) => img.complete)
+            if ((headingReady && imagesReady) || Date.now() - started > 10000) {
+              requestAnimationFrame(() => {
+                window.__harness.results.push(measure(frame))
+                index += 1
+                next()
+              })
+              return
+            }
+            setTimeout(ready, 100)
+          }
+          ready()
+        })
+        mount.appendChild(frame)
+      }
+      next()
+    </script>
+  </body>
+</html>
